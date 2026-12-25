@@ -1,0 +1,197 @@
+<!doctype html>
+<html lang="en-GB" data-mode="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How to check if a Chainlist RPC URL matches the network chain ID</title>
+<meta name="description" content="Check a Chainlist RPC URL by calling `eth_chainId` and comparing its hexadecimal result with the network’s listed chain ID.">
+<link rel="canonical" href="https://dailydefinews.github.io/checking-a-chainlist-rpc-url-against-a-network-chain-id/">
+<meta name="robots" content="index,follow,max-snippet:-1,max-image-preview:large,max-video-preview:-1">
+<meta name="theme-color" content="#eef2f8">
+<meta name="author" content="Onchain Report Newsroom"><meta property="og:type" content="article">
+<meta property="og:site_name" content="Onchain Report">
+<meta property="og:locale" content="en_GB">
+<meta property="og:title" content="Checking a Chainlist RPC URL against a network chain ID">
+<meta property="og:description" content="Check a Chainlist RPC URL by calling `eth_chainId` and comparing its hexadecimal result with the network’s listed chain ID.">
+<meta property="og:url" content="https://dailydefinews.github.io/checking-a-chainlist-rpc-url-against-a-network-chain-id/">
+<meta property="og:image" content="https://dailydefinews.github.io/assets/covers/checking-a-chainlist-rpc-url-against-a-network-chain-id-og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Checking a Chainlist RPC URL against a network chain ID"><meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Checking a Chainlist RPC URL against a network chain ID">
+<meta name="twitter:description" content="Check a Chainlist RPC URL by calling `eth_chainId` and comparing its hexadecimal result with the network’s listed chain ID.">
+<meta property="article:published_time" content="2026-12-25T11:12:44+00:00">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Oswald:wght@700&amp;family=Public+Sans:wght@400;500;600;700&amp;family=IBM+Plex+Mono:wght@400;500;600&amp;display=swap">
+<link rel="stylesheet" href="/assets/s6b5a710feb.css">
+<link rel="icon" href="/assets/favicon.png" type="image/png">
+<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+<link rel="alternate" type="application/rss+xml" title="Onchain Report" href="/feed.xml"><script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": "https://dailydefinews.github.io/#org",
+      "name": "Onchain Report",
+      "url": "https://dailydefinews.github.io/",
+      "logo": {
+        "@type": "ImageObject",
+        "url": "https://dailydefinews.github.io/assets/apple-touch-icon.png"
+      },
+      "image": {
+        "@type": "ImageObject",
+        "url": "https://dailydefinews.github.io/assets/og.jpg",
+        "width": 1200,
+        "height": 630
+      },
+      "publishingPrinciples": "https://dailydefinews.github.io/editorial-standards/"
+    },
+    {
+      "@type": "WebSite",
+      "@id": "https://dailydefinews.github.io/#website",
+      "name": "Onchain Report",
+      "url": "https://dailydefinews.github.io/",
+      "publisher": {
+        "@id": "https://dailydefinews.github.io/#org"
+      },
+      "inLanguage": "en-GB",
+      "description": "Crypto news on Bitcoin, Ethereum, DeFi, stablecoins, exchanges, regulation, security incidents and network upgrades across the blockchain industry."
+    },
+    {
+      "@type": "WebPage",
+      "@id": "https://dailydefinews.github.io/checking-a-chainlist-rpc-url-against-a-network-chain-id/#webpage",
+      "url": "https://dailydefinews.github.io/checking-a-chainlist-rpc-url-against-a-network-chain-id/",
+      "name": "How to check if a Chainlist RPC URL matches the network chain ID",
+      "isPartOf": {
+        "@id": "https://dailydefinews.github.io/#website"
+      },
+      "inLanguage": "en-GB"
+    },
+    {
+      "@type": "Article",
+      "@id": "https://dailydefinews.github.io/checking-a-chainlist-rpc-url-against-a-network-chain-id/#article",
+      "headline": "Checking a Chainlist RPC URL against a network chain ID",
+      "isAccessibleForFree": true,
+      "description": "Check a Chainlist RPC URL by calling `eth_chainId` and comparing its hexadecimal result with the network’s listed chain ID.",
+      "datePublished": "2026-12-25T11:12:44+00:00",
+      "dateModified": "2026-12-25T11:12:44+00:00",
+      "url": "https://dailydefinews.github.io/checking-a-chainlist-rpc-url-against-a-network-chain-id/",
+      "mainEntityOfPage": {
+        "@id": "https://dailydefinews.github.io/checking-a-chainlist-rpc-url-against-a-network-chain-id/#webpage"
+      },
+      "inLanguage": "en-GB",
+      "author": {
+        "@id": "https://dailydefinews.github.io/#org"
+      },
+      "publisher": {
+        "@id": "https://dailydefinews.github.io/#org"
+      },
+      "wordCount": 498,
+      "image": [
+        {
+          "@type": "ImageObject",
+          "url": "https://dailydefinews.github.io/assets/covers/checking-a-chainlist-rpc-url-against-a-network-chain-id-16x9.jpg",
+          "width": 1200,
+          "height": 675
+        },
+        {
+          "@type": "ImageObject",
+          "url": "https://dailydefinews.github.io/assets/covers/checking-a-chainlist-rpc-url-against-a-network-chain-id-4x3.jpg",
+          "width": 1200,
+          "height": 900
+        },
+        {
+          "@type": "ImageObject",
+          "url": "https://dailydefinews.github.io/assets/covers/checking-a-chainlist-rpc-url-against-a-network-chain-id-1x1.jpg",
+          "width": 1200,
+          "height": 1200
+        }
+      ]
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://dailydefinews.github.io/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Checking a Chainlist RPC URL against a network chain ID",
+          "item": "https://dailydefinews.github.io/checking-a-chainlist-rpc-url-against-a-network-chain-id/"
+        }
+      ]
+    }
+  ]
+}
+</script>
+</head>
+<body data-page="post">
+<a class="s0789f53" href="#main">Jump to content</a>
+<header class="s2f1f307">
+  <div class="s0d7ea57 sf25d9ba">
+    <a class="s05af5c4" href="/">Onchain Report</a>
+    <p class="s0368f98">Crypto news from every chain</p>
+  </div>
+</header>
+
+<main id="main">
+<div class="s0d7ea57 s535bc5a">
+  <article class="s59e3d17">
+    <header class="s3960882">
+      <h1 class="s10ee023">Checking a Chainlist RPC URL against a network chain ID</h1>
+<p class="s041fe79">Check a Chainlist RPC URL by calling `eth_chainId` and comparing its hexadecimal result with the network’s listed chain ID.</p>      <p class="sc97e52d s4546892"><span class="s7f903eb">Onchain Report Newsroom</span><time datetime="2026-12-25T11:12:44+00:00">Dec 25, 2026 · 11:12 UTC</time><span class="s28327f4">#f3acbe</span><span>3 min read</span></p>
+    </header>
+    <figure class="s93e51ec">
+      <img width="1200" height="630" fetchpriority="high" class="sd914c85" src="/assets/covers/checking-a-chainlist-rpc-url-against-a-network-chain-id.jpg" alt="Checking a Chainlist RPC URL against a network chain ID">
+    </figure>
+    <div class="s92c11ae"><p>A wallet user checking a Chainlist RPC URL should call the endpoint’s `eth_chainId` method and compare the hexadecimal result with the network’s listed chain ID. The chain ID identifies the EVM chain the endpoint reports; the URL alone does not establish that the endpoint matches the intended network.</p>
+<p>Once you have chosen a network, the network settings you need are its chain ID and a candidate RPC URL. The <a href="https://dailydefinews.github.io/metamask-users-replace-a-shared-rpc-with-your-own-key/">Chainlist RPC URL check</a> makes the key point clear: an endpoint is suitable for the intended network only when its reported chain ID matches the entry.</p>
+<h2>Compare the returned chain ID</h2>
+<p>Find the chain ID beside the network’s RPC details, then send an Ethereum JSON-RPC request to the candidate URL. Use method `eth_chainId` and an empty parameter list, `[]`.</p>
+<p>For Arbitrum One, Chainlist lists chain ID 42161. A request to one of its RPC URLs can return `0xa4b1`. That hexadecimal value is 42161 in decimal, so the endpoint reports the same chain ID as the listing.</p>
+<p>Read the response as a number, not as a string that must look identical to the decimal listing. Convert the hexadecimal result to decimal when needed, then compare the values. The check is complete when they match.</p>
+<h2>Use the right JSON-RPC method</h2>
+<p>`eth_chainId` is the response to compare with the network’s chain ID. `net_version` is a separate method, and its result is not the value EIP-3085 uses for the `chainId` field.</p>
+<p>This matters when adding a network to MetaMask. EIP-3085 defines the `chainId` field to correspond to `eth_chainId`, so a matching `eth_chainId` response checks the specific value the wallet network settings need.</p>
+<p>If the endpoint returns a different chain ID, don’t add that URL as the endpoint for the intended network. Check that you copied the right URL and selected the right network entry, then test another listed RPC URL. A mismatch means the endpoint is reporting a different EVM chain.</p>
+<h2>Handle a rejected RPC URL</h2>
+<p>MetaMask can reject an HTTP RPC URL because EIP-3085 requires HTTPS-scheme RPC URLs for automatic network addition. Choose a secure HTTPS endpoint and retry the JSON-RPC check before entering it in the wallet.</p>
+<p>After the `eth_chainId` value matches, use that endpoint in MetaMask’s network settings and confirm the selected network. As of December 2026, Chainlist documents an API for website data, including chain details and RPC endpoints; the API is separate from the direct check against the URL you plan to use.</p>
+<h2>How to find a chain ID for an RPC URL</h2>
+<p>To find the chain ID an RPC URL reports, send it an Ethereum JSON-RPC request with method `eth_chainId` and params `[]`. Convert the returned hexadecimal number if needed. The response tells you which chain the endpoint reports, while the network entry supplies the expected value for comparison.</p>
+<h2>Why does MetaMask reject an RPC URL?</h2>
+<p>MetaMask may reject an RPC URL during automatic network addition when it uses HTTP instead of HTTPS. EIP-3085 requires an HTTPS-scheme RPC URL, so switch to a secure endpoint and retry.</p></div>
+  </article>
+  <aside class="sd485350" aria-labelledby="related-head">
+    <div class="sb6706cb">
+      <h2 class="s59dbe52" id="related-head">Related stories</h2>
+      <ul class="s14292bf">
+        <li class="scee9363"><a class="sfa1701d" href="/what-does-a-wrapped-token-mean-in-crypto-a-clear-example/">What Does a Wrapped Token Mean in Crypto? A Clear Example</a></li>
+        <li class="scee9363"><a class="sfa1701d" href="/us-banks-can-join-hazels-tokenized-deposit-network/">US banks can join Hazel’s tokenized deposit network</a></li>
+        <li class="scee9363"><a class="sfa1701d" href="/u-s-seizes-48-domains-tied-to-po-wealth-sharing-and-vantapeak/">U.S. seizes 48 domains tied to PO Wealth Sharing and Vantapeak</a></li>
+        <li class="scee9363"><a class="sfa1701d" href="/binance-adds-usdc-settlement-to-tradfi-perpetuals/">Binance adds USDC settlement to TradFi perpetuals</a></li>
+      </ul>
+    </div>
+  </aside>
+</div>
+</main>
+
+<footer class="sc0e772d">
+  <div class="s0d7ea57 sd2a4f99">
+    <p class="s3611218">Onchain Report</p>
+    <nav class="sf5cde87" aria-label="Site">
+      <ul>
+<li><a href="/">Front page</a></li><li><a href="/about/">About us</a></li><li><a href="/privacy/">Privacy policy</a></li><li><a href="/archive/">All articles</a></li><li><a href="/editorial-standards/">Editorial standards</a></li>      </ul>
+    </nav>
+    <p class="s27ddc34">News and analysis for information, not financial advice.</p>
+    <p class="s6c834f8">© 2026 Onchain Report</p>
+  </div>
+</footer>
+</body>
+</html>
